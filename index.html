@@ -1,40 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daniel | Medical Laboratory Scientist</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f2f7f8; color: #222; line-height: 1.6; }
-    header { background: #0b6e75; color: white; text-align: center; padding: 30px 15px; }
-    section { background: white; margin: 15px; padding: 15px; border-radius: 10px; }
-    h2 { color: #0b6e75; margin-top: 0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Gebrekidan | Medical Laboratory Scientist</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#e2e8f0;line-height:1.6}
+header{text-align:center;padding:40px 15px;color:#fff;background:linear-gradient(-45deg,#0f766e,#0369a1,#6d28d9);background-size:300% 300%;animation:flow 10s ease infinite}
+@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.scope{width:130px;height:130px;background:#fff;border-radius:50%;padding:18px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+h1{font-size:1.6rem}
+main{max-width:650px;margin:auto;padding:15px}
+section{background:#1e293b;border-radius:15px;padding:20px;margin:18px 0;animation:rise 1s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+h2{color:#5eead4;margin-top:0}
+.tag{display:inline-block;background:#0f766e;padding:6px 14px;margin:4px;border-radius:20px;transition:transform .3s}
+.tag:active,.tag:hover{transform:scale(1.12)}
+a{color:#5eead4}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Daniel</h1>
-    <p>Medical Laboratory Scientist</p>
-  </header>
-  <section>
-    <h2>About Me</h2>
-    <p>I am a medical laboratory scientist who is also learning web development.</p>
-  </section>
-  <section>
-    <h2>Skills</h2>
-    <ul>
-      <li>Microbiology</li>
-      <li>Hematology</li>
-      <li>Clinical chemistry</li>
-    </ul>
-  </section>
-  <section>
-    <h2>Education</h2>
-    <p>Your degree, university, year</p>
-  </section>
-  <section>
-    <h2>Contact</h2>
-    <p>Email: your-email@example.com</p>
-  </section>
+<header>
+  <svg class="scope" viewBox="0 0 64 64" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round" aria-label="Microscope">
+    <path d="M10 58h44M22 58v-8h18M24 6l16 22M18 10l16 22-8 6-16-22zM38 24c14 8 14 24 0 30M14 42h20"/>
+  </svg>
+  <h1>Daniel Gebrekidan Welaregay</h1>
+  <p id="typing">Medical Laboratory Scientist</p>
+</header>
+<main>
+  <section><h2>About Me</h2>
+    <p>Medical laboratory scientist educated at Axum University, with work experience.</p>
+    <p>Gender: Male</p></section>
+  <section><h2>Education</h2>
+    <p><b>Medical Laboratory Science</b><br>Axum University</p></section>
+  <section><h2>Exams and Certification</h2>
+    <p>✅ Passed Exit Exam<br>✅ Passed Qualification Exam<br>✅ Passed COC</p></section>
+  <section><h2>Work Experience</h2>
+    <p><b>Job title</b><br>Workplace, years</p></section>
+  <section><h2>Skills</h2>
+    <span class="tag">Parasitology</span>
+    <span class="tag">Microbiology</span>
+    <span class="tag">Hematology</span>
+    <span class="tag">Clinical Chemistry</span></section>
+  <section><h2>Contact</h2>
+    <p>Email: <a href="mailto:danielgere36@gmail.com">danielgere36@gmail.com</a><br>
+    Phone: 0936------79</p></section>
+</main>
+<script>
+const words=["Medical Laboratory Scientist","Parasitology | Microbiology"];
+const box=document.getElementById("typing");
+let w=0,c=0,step=1;
+function type(){
+  c+=step;
+  box.textContent=words[w].slice(0,c)+"|";
+  let wait=step>0?90:40;
+  if(c===words[w].length){step=-1;wait=1500}
+  if(c===0){step=1;w=(w+1)%words.length}
+  setTimeout(type,wait);
+}
+type();
+</script>
 </body>
 </html>
